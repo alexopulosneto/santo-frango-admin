@@ -409,12 +409,17 @@ document.getElementById('btnAddForma').addEventListener('click', function() {
 /* ---------- Coletar dados do DOM ---------- */
 function coletar() {
   dados.combos = Array.from(document.querySelectorAll('[data-tipo="combo"]')).map(function(el) {
+    var elNome = el.querySelector('.f-nome');
+    var elDesc = el.querySelector('.f-desc');
+    var elPreco = el.querySelector('.f-preco');
+    var elPrecoOrig = el.querySelector('.f-preco-orig');
+    var elDisp = el.querySelector('.f-disp');
     return {
-      nome: el.querySelector('.f-nome').value.trim(),
-      descricao: el.querySelector('.f-desc').value.trim(),
-      preco: parseFloat(el.querySelector('.f-preco').value) || 0,
-      precoOriginal: parseFloat(el.querySelector('.f-preco-orig').value) || null,
-      disponivel: el.querySelector('.f-disp').checked
+      nome: elNome ? elNome.value.trim() : '',
+      descricao: elDesc ? elDesc.value.trim() : '',
+      preco: elPreco ? (parseFloat(elPreco.value) || 0) : 0,
+      precoOriginal: elPrecoOrig ? (parseFloat(elPrecoOrig.value) || null) : null,
+      disponivel: elDisp ? elDisp.checked : true
     };
   });
   dados.molhos = Array.from(document.querySelectorAll('[data-tipo="molho"]')).map(function(el) {
