@@ -421,19 +421,19 @@ function coletar() {
       precoOriginal: elPrecoOrig ? (parseFloat(elPrecoOrig.value) || null) : null,
       disponivel: elDisp ? elDisp.checked : true
     };
-  });
+  }).filter(function(c){ return c.nome !== ''; });
   dados.molhos = Array.from(document.querySelectorAll('[data-tipo="molho"]')).map(function(el) {
     var n=el.querySelector('.f-nome'), d=el.querySelector('.f-disp');
     return { nome: n?n.value.trim():'', disponivel: d?d.checked:true };
-  });
+  }).filter(function(m){ return m.nome !== ''; });
   dados.bebidas = Array.from(document.querySelectorAll('[data-tipo="bebida"]')).map(function(el) {
     var n=el.querySelector('.f-nome'), p=el.querySelector('.f-preco'), d=el.querySelector('.f-disp');
     return { nome: n?n.value.trim():'', preco: p?(parseFloat(p.value)||0):0, disponivel: d?d.checked:true };
-  });
+  }).filter(function(b){ return b.nome !== ''; });
   dados.adicionais = Array.from(document.querySelectorAll('[data-tipo="adicional"]')).map(function(el) {
     var n=el.querySelector('.f-nome'), ds=el.querySelector('.f-desc'), p=el.querySelector('.f-preco'), d=el.querySelector('.f-disp');
     return { nome: n?n.value.trim():'', descricao: ds?ds.value.trim():'', preco: p?(parseFloat(p.value)||0):0, disponivel: d?d.checked:true };
-  });
+  }).filter(function(a){ return a.nome !== ''; });
   // Bairros: lê diretamente do DOM para garantir
   var bairroEls = document.querySelectorAll('.bairro-item[data-i]');
   if(bairroEls.length > 0){
